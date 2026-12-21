@@ -1,0 +1,34 @@
+{
+  # RECONSTRUCTED from the lab notebook (Dec 2026). The original file is
+  # example/eval_robots_config_franka.yaml on the workstation (robot-X11DAi-N).
+  # Copy it to example/ in the UMI repo and run:
+  #   python eval_real.py --robot_config=example/eval_robots_config_franka.yaml -i <ckpt> -o <out> --mirror_swap
+  "robots": [
+    {
+      "robot_type": "franka",
+      # NUC lab-side address (Franka interface server, zerorpc port 4242)
+      "robot_ip": "150.18.115.246",
+      # latencies: UMI example values, NOT measured on this setup
+      "robot_obs_latency": 0.0001, "robot_action_latency": 0.1, "tcp_offset": 0.235,
+      # table at the height of the Franka base; physical TCP floor measured at ~0.048.
+      # Repo default -0.135 (old low table), 0.085 (box), 0.01, then 0.04 (working value, 22 Oct 2026)
+      "height_threshold": 0.04,
+      # inter-gripper collision sphere: only used with two arms (repo default values)
+      "sphere_radius": 0.1, "sphere_center": [0, -0.06, -0.185]
+    }
+  ],
+  "grippers": [
+    {
+      # WSG-50 on the workstation's USB-Ethernet adapter (192.168.1.11)
+      "gripper_ip": "192.168.1.20",
+      "gripper_port": 1000, "gripper_obs_latency": 0.01, "gripper_action_latency": 0.1
+    }
+  ],
+  # only used with two arms (repo default)
+  "tx_left_right": [
+    [ 0.99996206,  0.00661996,  0.00566226, -0.01676012],
+    [-0.00663261,  0.99997554,  0.0022186 , -0.60552492],
+    [-0.00564743, -0.00225607,  0.99998151, -0.007277  ],
+    [ 0.        ,  0.        ,  0.        ,  1.        ]
+  ]
+}

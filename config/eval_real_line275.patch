@@ -1,0 +1,14 @@
+# RECONSTRUCTED. Change made to eval_real.py (UMI repo, line 275) for the Franka:
+# FrankaInterpolationController reports ActualTCPPose but the human-control loop
+# read TargetTCPPose. Apply in the UMI repo root with:  git apply eval_real_line275.patch
+--- a/eval_real.py
++++ b/eval_real.py
+@@ -272,7 +272,7 @@
+                 # ========= human control loop ==========
+                 print("Human in control!")
+                 robot_states = env.get_robot_state()
+-                target_pose = np.stack([rs['TargetTCPPose'] for rs in robot_states])
++                target_pose = np.stack([rs['ActualTCPPose'] for rs in robot_states])
+ 
+                 gripper_states = env.get_gripper_state()
+                 gripper_target_pos = np.asarray([gs['gripper_position'] for gs in gripper_states])
