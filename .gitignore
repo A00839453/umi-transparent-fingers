@@ -1,0 +1,13 @@
+# videos and data stay on the lab machines
+*.MP4
+*.mp4
+*.LRV
+*.THM
+*.zarr
+*.zarr.zip
+*.osa
+*.pkl
+*.ckpt
+__pycache__/
+*.pyc
+.DS_Store
